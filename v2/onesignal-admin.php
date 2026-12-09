@@ -600,7 +600,8 @@ class OneSignal_Admin
         wp_enqueue_style('semantic-ui', plugin_dir_url(__FILE__).'views/css/semantic-ui.css', false, OneSignal_Admin::$RESOURCES_VERSION);
         wp_enqueue_style('site', plugin_dir_url(__FILE__).'views/css/site.css', false, OneSignal_Admin::$RESOURCES_VERSION);
 
-        wp_enqueue_script('semantic-ui', plugin_dir_url(__FILE__).'views/javascript/semantic-ui.js', array('jquery'), OneSignal_Admin::$RESOURCES_VERSION);
+        wp_enqueue_script('onesignal-jquery-compat', plugin_dir_url(__FILE__).'views/javascript/jquery-compat.js', array('jquery'), OneSignal_Admin::$RESOURCES_VERSION);
+        wp_enqueue_script('semantic-ui', plugin_dir_url(__FILE__).'views/javascript/semantic-ui.js', array('jquery', 'onesignal-jquery-compat'), OneSignal_Admin::$RESOURCES_VERSION);
         wp_enqueue_script('site', plugin_dir_url(__FILE__).'views/javascript/site-admin.js', array('jquery'), OneSignal_Admin::$RESOURCES_VERSION);
     }
 

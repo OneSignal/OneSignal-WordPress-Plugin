@@ -130,11 +130,6 @@ class Test_OneSignal_API_Integration extends TestCase {
                 return stripslashes_deep($value);
             });
 
-        WP_Mock::userFunction('esc_url_raw')
-            ->andReturnUsing(function($url) {
-                return str_replace(' ', '%20', ltrim($url));
-            });
-
         WP_Mock::userFunction('wp_strip_all_tags')
             ->andReturnUsing(function($string, $remove_breaks = false) {
                 $string = preg_replace('@<(script|style)[^>]*?>.*?</\\1>@si', '', $string);
@@ -863,7 +858,7 @@ class Test_OneSignal_API_Integration extends TestCase {
         ]);
 
         $_POST['os_update']     = 'on';
-        $_POST['os_segment']    = "Ramon\\'s readers";
+        $_POST['os_segment']    = "Ramon\\'s  readers";
         $_POST['os_mobile_url'] = "myapp://post/3002?ref=Ramon\\'s";
 
         $post = (object) [
@@ -884,7 +879,7 @@ class Test_OneSignal_API_Integration extends TestCase {
         $captured_args = self::$captured_request_args['wp_remote_post']['https://onesignal.com/api/v1/notifications'];
         $body = json_decode($captured_args['body'], true);
 
-        $this->assertSame(["Ramon's readers"], $body['included_segments']);
+        $this->assertSame(["Ramon's  readers"], $body['included_segments']);
         $this->assertSame("myapp://post/3002?ref=Ramon's", $body['app_url']);
     }
 

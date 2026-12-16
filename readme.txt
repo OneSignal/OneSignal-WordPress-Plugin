@@ -5,7 +5,7 @@ Tags: push notification, push notifications, desktop notifications, mobile notif
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.9.4
+Stable tag: 3.9.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -64,6 +64,10 @@ OneSignal is trusted by over 1.8M+ developers and marketing strategists. We powe
 [youtube https://www.youtube.com/watch?v=q1mH2kCK7LQ]
 
 == Changelog ==
+
+= 3.9.5 =
+- chore: [SDK-5913] bump "Tested up to" to WordPress 7.2 (#443)
+- fix: [SDK-5914] keep v2 settings and v3 metabox scripts working without jQuery Migrate (#444)
 
 = 3.9.4 =
 - fix: [SDK-5350] update the scheduled push when a scheduled post title or slug changes (#438)

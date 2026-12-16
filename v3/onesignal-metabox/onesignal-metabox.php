@@ -200,7 +200,7 @@ function onesignal_save_meta($post_id)
     if (array_key_exists($field, $_POST)) {
       // Sanitize based on field type
       if ($field === 'os_mobile_url') {
-        $meta_values[$field] = sanitize_url($_POST[$field]);
+        $meta_values[$field] = onesignal_sanitize_mobile_url($_POST[$field]);
       } else {
         $meta_values[$field] = sanitize_text_field($_POST[$field]);
       }

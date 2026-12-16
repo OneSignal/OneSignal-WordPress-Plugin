@@ -56,6 +56,24 @@ function onesignal_get_notification_id($post_id) {
     return get_post_meta($post_id, 'os_notification_id', true);
 }
 
+/**
+ * Sanitizes the mobile URL. Unlike sanitize_url, it keeps custom-scheme deep links such as myapp://.
+ */
+function onesignal_sanitize_mobile_url($url) {
+    $url = trim($url);
+    $protocols = wp_allowed_protocols();
+    $scheme = wp_parse_url($url, PHP_URL_SCHEME);
+
+    if (is_string($scheme) && preg_match('/^[a-z][a-z0-9+.-]*$/i', $scheme)) {
+        $scheme = strtolower($scheme);
+        if (!in_array($scheme, array('javascript', 'vbscript', 'data'), true)) {
+            $protocols[] = $scheme;
+        }
+    }
+
+    return esc_url_raw($url, $protocols);
+}
+
 function onesignal_parse_utm_parameters($utm_string) {
     if (empty($utm_string)) {
         return '';

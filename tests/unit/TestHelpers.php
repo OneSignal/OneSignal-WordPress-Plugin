@@ -359,6 +359,53 @@ class Test_OneSignal_Helpers extends TestCase {
     }
 
     /**
+     * Mocks the WordPress URL functions. Like WordPress, the esc_url_raw fake returns ''
+     * when the scheme is not in the protocol list.
+     */
+    private function mock_url_functions() {
+        WP_Mock::userFunction('wp_allowed_protocols')
+            ->andReturn(array('http', 'https', 'ftp', 'ftps', 'mailto', 'news', 'irc', 'irc6', 'ircs', 'gopher', 'nntp', 'feed', 'telnet', 'mms', 'rtsp', 'sms', 'svn', 'tel', 'fax', 'xmpp', 'webcal', 'urn'));
+
+        WP_Mock::userFunction('wp_parse_url')
+            ->andReturnUsing(function($url, $component = -1) {
+                return parse_url($url, $component);
+            });
+
+        WP_Mock::userFunction('esc_url_raw')
+            ->andReturnUsing(function($url, $protocols = null) {
+                $scheme = parse_url($url, PHP_URL_SCHEME);
+                if (!is_string($scheme) || !in_array(strtolower($scheme), $protocols, true)) {
+                    return '';
+                }
+                return strtolower($scheme) . substr($url, strlen($scheme));
+            });
+    }
+
+    /**
+     * Test onesignal_sanitize_mobile_url() keeps custom-scheme deep links
+     */
+    public function test_sanitize_mobile_url_keeps_deep_links() {
+        $this->mock_url_functions();
+
+        $this->assertSame('myapp://post/3002?q=a%20b', onesignal_sanitize_mobile_url('myapp://post/3002?q=a%20b'));
+        $this->assertSame('com.example.app://open', onesignal_sanitize_mobile_url('com.example.app://open'));
+        $this->assertSame('myapp://post/1', onesignal_sanitize_mobile_url('  myapp://post/1 '));
+        $this->assertSame('https://example.com/a?b=c', onesignal_sanitize_mobile_url('https://example.com/a?b=c'));
+    }
+
+    /**
+     * Test onesignal_sanitize_mobile_url() removes script and data URLs
+     */
+    public function test_sanitize_mobile_url_removes_unsafe_schemes() {
+        $this->mock_url_functions();
+
+        $this->assertSame('', onesignal_sanitize_mobile_url('javascript:alert(1)'));
+        $this->assertSame('', onesignal_sanitize_mobile_url('JavaScript://%0Aalert(1)'));
+        $this->assertSame('', onesignal_sanitize_mobile_url('vbscript:msgbox(1)'));
+        $this->assertSame('', onesignal_sanitize_mobile_url('data:text/html,<b>x</b>'));
+    }
+
+    /**
      * Test onesignal_save_notification_id() and onesignal_get_notification_id()
      */
     public function test_save_and_get_notification_id() {

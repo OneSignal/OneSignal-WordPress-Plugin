@@ -64,7 +64,7 @@ class OneSignal_Admin
     /**
      * Increment $RESOURCES_VERSION any time the CSS or JavaScript changes to view the latest changes.
      */
-    private static $RESOURCES_VERSION = '42';
+    private static $RESOURCES_VERSION = '43';
     private static $SAVE_POST_NONCE_KEY = 'onesignal_meta_box_nonce';
     private static $SAVE_POST_NONCE_ACTION = 'onesignal_meta_box';
     public static $SAVE_CONFIG_NONCE_KEY = 'onesignal_config_page_nonce';
@@ -600,7 +600,8 @@ class OneSignal_Admin
         wp_enqueue_style('semantic-ui', plugin_dir_url(__FILE__).'views/css/semantic-ui.css', false, OneSignal_Admin::$RESOURCES_VERSION);
         wp_enqueue_style('site', plugin_dir_url(__FILE__).'views/css/site.css', false, OneSignal_Admin::$RESOURCES_VERSION);
 
-        wp_enqueue_script('semantic-ui', plugin_dir_url(__FILE__).'views/javascript/semantic-ui.js', array('jquery'), OneSignal_Admin::$RESOURCES_VERSION);
+        wp_enqueue_script('onesignal-jquery-compat', plugin_dir_url(__FILE__).'views/javascript/jquery-compat.js', array('jquery'), OneSignal_Admin::$RESOURCES_VERSION);
+        wp_enqueue_script('semantic-ui', plugin_dir_url(__FILE__).'views/javascript/semantic-ui.js', array('jquery', 'onesignal-jquery-compat'), OneSignal_Admin::$RESOURCES_VERSION);
         wp_enqueue_script('site', plugin_dir_url(__FILE__).'views/javascript/site-admin.js', array('jquery'), OneSignal_Admin::$RESOURCES_VERSION);
     }
 

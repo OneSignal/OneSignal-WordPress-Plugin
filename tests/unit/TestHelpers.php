@@ -366,18 +366,12 @@ class Test_OneSignal_Helpers extends TestCase {
         WP_Mock::userFunction('wp_allowed_protocols')
             ->andReturn(array('http', 'https', 'ftp', 'ftps', 'mailto', 'news', 'irc', 'irc6', 'ircs', 'gopher', 'nntp', 'feed', 'telnet', 'mms', 'rtsp', 'sms', 'svn', 'tel', 'fax', 'xmpp', 'webcal', 'urn'));
 
-        WP_Mock::userFunction('wp_parse_url')
-            ->andReturnUsing(function($url, $component = -1) {
-                return parse_url($url, $component);
-            });
-
         WP_Mock::userFunction('esc_url_raw')
             ->andReturnUsing(function($url, $protocols = null) {
-                $scheme = parse_url($url, PHP_URL_SCHEME);
-                if (!is_string($scheme) || !in_array(strtolower($scheme), $protocols, true)) {
+                if (!preg_match('/^([^:\/?#]+):/', $url, $matches) || !in_array(strtolower($matches[1]), $protocols, true)) {
                     return '';
                 }
-                return strtolower($scheme) . substr($url, strlen($scheme));
+                return strtolower($matches[1]) . substr($url, strlen($matches[1]));
             });
     }
 
@@ -390,7 +384,46 @@ class Test_OneSignal_Helpers extends TestCase {
         $this->assertSame('myapp://post/3002?q=a%20b', onesignal_sanitize_mobile_url('myapp://post/3002?q=a%20b'));
         $this->assertSame('com.example.app://open', onesignal_sanitize_mobile_url('com.example.app://open'));
         $this->assertSame('myapp://post/1', onesignal_sanitize_mobile_url('  myapp://post/1 '));
+        $this->assertSame('myapp:///open', onesignal_sanitize_mobile_url('myapp:///open'));
+        $this->assertSame('myapp:42', onesignal_sanitize_mobile_url('myapp:42'));
+        $this->assertSame('myapp://Post/1', onesignal_sanitize_mobile_url('MyApp://Post/1'));
         $this->assertSame('https://example.com/a?b=c', onesignal_sanitize_mobile_url('https://example.com/a?b=c'));
+    }
+
+    /**
+     * Test onesignal_sanitize_mobile_url() returns '' for a value that is not a string
+     */
+    public function test_sanitize_mobile_url_rejects_non_string() {
+        $this->assertSame('', onesignal_sanitize_mobile_url(array('myapp://post/1')));
+    }
+
+    /**
+     * Test onesignal_save_meta() saves a deep link in os_mobile_url
+     */
+    public function test_save_meta_keeps_deep_link_in_mobile_url() {
+        require_once dirname(__DIR__, 2) . '/v3/onesignal-metabox/onesignal-metabox.php';
+        $this->mock_url_functions();
+
+        $saved = null;
+        WP_Mock::userFunction('wp_verify_nonce')->andReturn(true);
+        WP_Mock::userFunction('current_user_can')->andReturn(true);
+        WP_Mock::userFunction('wp_is_post_revision')->andReturn(false);
+        WP_Mock::userFunction('get_post')->andReturn((object) array('post_type' => 'post'));
+        WP_Mock::userFunction('update_post_meta')
+            ->andReturnUsing(function($post_id, $key, $value) use (&$saved) {
+                $saved = $value;
+                return true;
+            });
+
+        $_POST['onesignal_v3_metabox_nonce'] = 'valid';
+        $_POST['os_mobile_url'] = 'myapp:///open';
+        try {
+            onesignal_save_meta(1);
+        } finally {
+            unset($_POST['onesignal_v3_metabox_nonce'], $_POST['os_mobile_url']);
+        }
+
+        $this->assertSame(array('os_mobile_url' => 'myapp:///open'), $saved);
     }
 
     /**

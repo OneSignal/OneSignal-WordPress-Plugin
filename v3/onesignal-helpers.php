@@ -60,12 +60,16 @@ function onesignal_get_notification_id($post_id) {
  * Sanitizes the mobile URL. Unlike sanitize_url, it keeps custom-scheme deep links such as myapp://.
  */
 function onesignal_sanitize_mobile_url($url) {
+    if (!is_string($url)) {
+        return '';
+    }
+
     $url = trim($url);
     $protocols = wp_allowed_protocols();
-    $scheme = wp_parse_url($url, PHP_URL_SCHEME);
 
-    if (is_string($scheme) && preg_match('/^[a-z][a-z0-9+.-]*$/i', $scheme)) {
-        $scheme = strtolower($scheme);
+    // wp_parse_url finds no scheme in some valid deep links, such as myapp:///open and myapp:42.
+    if (preg_match('/^([a-z][a-z0-9+.-]*):/i', $url, $matches)) {
+        $scheme = strtolower($matches[1]);
         if (!in_array($scheme, array('javascript', 'vbscript', 'data'), true)) {
             $protocols[] = $scheme;
         }

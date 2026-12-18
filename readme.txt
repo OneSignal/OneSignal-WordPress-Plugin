@@ -5,7 +5,7 @@ Tags: push notification, push notifications, desktop notifications, mobile notif
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.9.5
+Stable tag: 3.9.6
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -64,6 +64,10 @@ OneSignal is trusted by over 1.8M+ developers and marketing strategists. We powe
 [youtube https://www.youtube.com/watch?v=q1mH2kCK7LQ]
 
 == Changelog ==
+
+= 3.9.6 =
+- fix: [SDK-5950] keep custom-scheme deep links in the saved mobile URL (#446)
+- fix: [SDK-5358] remove slashes from the segment and mobile URL (#440)
 
 = 3.9.5 =
 - chore: [SDK-5913] bump "Tested up to" to WordPress 7.2 (#443)

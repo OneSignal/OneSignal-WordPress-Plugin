@@ -698,8 +698,8 @@ class OneSignal_Admin
 
             $time_to_wait = self::get_sending_rate_limit_wait_time();
             if ($time_to_wait > 0) {
-                /* translators: 1: Number of seconds to wait, 2: API rate limit in seconds */
-                $error_message = sprintf( 
+                $error_message = sprintf(
+                    /* translators: 1: Number of seconds to wait, 2: API rate limit in seconds */
                     __( 'Please try again in %1$d seconds. Only one notification can be sent every %2$d seconds.', 'onesignal-free-web-push-notifications' ), 
                     $time_to_wait, 
                     ONESIGNAL_API_RATE_LIMIT_SECONDS 

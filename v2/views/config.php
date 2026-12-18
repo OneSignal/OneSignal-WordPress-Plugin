@@ -49,8 +49,9 @@ $onesignal_wp_settings = OneSignal::get_onesignal_settings();
             <button type="submit" class="ui medium button"><?php esc_html_e( 'Export Current Configuration', 'onesignal-free-web-push-notifications' ); ?></button>
           </form>
           <p style="font-size:1.15rem;"><?php esc_html_e( 'What do I have to do?', 'onesignal-free-web-push-notifications' ); ?></p>
-          <?php /* translators: %1$s: opening anchor tag to OneSignal.com dashboard, %2$s: closing anchor tag */ ?>
-          <p style="font-size:1.15rem;font-weight:500"><?php echo sprintf( __( '1. Open the %1$sOneSignal.com dashboard%2$s', 'onesignal-free-web-push-notifications' ), '<a href="https://dashboard.onesignal.com/" target="_blank">', '</a>' ); ?></p>
+          <p style="font-size:1.15rem;font-weight:500"><?php
+            /* translators: %1$s: opening anchor tag to OneSignal.com dashboard, %2$s: closing anchor tag */
+            echo wp_kses( sprintf( __( '1. Open the %1$sOneSignal.com dashboard%2$s', 'onesignal-free-web-push-notifications' ), '<a href="https://dashboard.onesignal.com/" target="_blank">', '</a>' ), array( 'a' => array( 'href' => array(), 'target' => array() ) ) ); ?></p>
           <p style="font-size:1.15rem;font-weight:500"><?php esc_html_e( '2. Go to your app Settings > Push & In-App > Web > Wordpress Plugin or Website Builder', 'onesignal-free-web-push-notifications' ); ?></p>
           <span class="onesignal-error-notice">
             ⚠️ <strong><?php esc_html_e( 'IMPORTANT:', 'onesignal-free-web-push-notifications' ); ?></strong> <?php esc_html_e( 'Steps 3 and 4 must be completed consecutively and without delay to ensure uninterrupted functionality.', 'onesignal-free-web-push-notifications' ); ?>
@@ -159,8 +160,9 @@ $onesignal_wp_settings = OneSignal::get_onesignal_settings();
           <div class="field">
             <div class="ui toggle checkbox">
               <input type="checkbox" name="showNotificationImageFromPostThumbnail" value="true" <?php if ($onesignal_wp_settings['showNotificationImageFromPostThumbnail']) { echo "checked"; } ?>>
-              <?php /* translators: %1$s: opening anchor tag to OneSignal documentation on web push images, %2$s: closing anchor tag */ ?>
-              <label><?php esc_html_e( "Use the post's featured image for Chrome's large notification image", 'onesignal-free-web-push-notifications' ); ?><i class="tiny circular help icon link" role="popup" data-title="<?php esc_attr_e( 'Use post featured image for notification image (Chrome only)', 'onesignal-free-web-push-notifications' ); ?>" data-html="<p><?php echo esc_attr( sprintf( __( "If checked, use the post's featured image in the notification large image (Chrome only). See %1$sour documentation on web push images%2$s.", 'onesignal-free-web-push-notifications' ), "<a target='docs' href='https://documentation.onesignal.com/docs/web-push-notification-icons#section-image'>", '</a>' ) ); ?></p>" data-variation="wide"></i></label>
+              <label><?php esc_html_e( "Use the post's featured image for Chrome's large notification image", 'onesignal-free-web-push-notifications' ); ?><i class="tiny circular help icon link" role="popup" data-title="<?php esc_attr_e( 'Use post featured image for notification image (Chrome only)', 'onesignal-free-web-push-notifications' ); ?>" data-html="<p><?php
+                /* translators: %1$s: opening anchor tag to OneSignal documentation on web push images, %2$s: closing anchor tag */
+                echo esc_attr( sprintf( __( 'If checked, use the post\'s featured image in the notification large image (Chrome only). See %1$sour documentation on web push images%2$s.', 'onesignal-free-web-push-notifications' ), "<a target='docs' href='https://documentation.onesignal.com/docs/web-push-notification-icons#section-image'>", '</a>' ) ); ?></p>" data-variation="wide"></i></label>
             </div>
           </div>
           <div class="field">

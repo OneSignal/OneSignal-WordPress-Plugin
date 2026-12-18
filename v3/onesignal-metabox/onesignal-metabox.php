@@ -85,10 +85,16 @@ function onesignal_metabox($post)
        echo $os_update_checked ? 'checked' : '';
        ?>>
 <?php
-$notification_type = $post_type === 'page' ? __( 'page', 'onesignal-free-web-push-notifications' ) : __( 'post', 'onesignal-free-web-push-notifications' );
-$notification_action = $is_new_post ? __( 'published', 'onesignal-free-web-push-notifications' ) : __( 'updated', 'onesignal-free-web-push-notifications' );
-/* translators: 1: post type (page/post), 2: action (published/updated) */
-echo esc_html( sprintf( __( 'Send notification when %1$s is %2$s', 'onesignal-free-web-push-notifications' ), $notification_type, $notification_action ) );
+if ($post_type === 'page') {
+  $send_label = $is_new_post
+    ? __( 'Send notification when page is published', 'onesignal-free-web-push-notifications' )
+    : __( 'Send notification when page is updated', 'onesignal-free-web-push-notifications' );
+} else {
+  $send_label = $is_new_post
+    ? __( 'Send notification when post is published', 'onesignal-free-web-push-notifications' )
+    : __( 'Send notification when post is updated', 'onesignal-free-web-push-notifications' );
+}
+echo esc_html( $send_label );
 ?>
 </label>
   <div id="os_options">

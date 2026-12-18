@@ -141,7 +141,7 @@ function onesignal_admin_page()
     ?>
     <div style="margin-bottom: 20px;">
       <span style="margin-bottom:35px;color:#E54B4D; font-weight:700;">
-        <a href="https://documentation.onesignal.com/docs/wordpress" target="_blank"><?php esc_html_e( 'Getting Started →	', 'onesignal-free-web-push-notifications' ); ?></a>
+        <a href="https://documentation.onesignal.com/docs/wordpress" target="_blank"><?php esc_html_e( 'Getting Started →', 'onesignal-free-web-push-notifications' ); ?></a>
       </span>
     </div>
     <?php

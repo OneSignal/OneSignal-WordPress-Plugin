@@ -57,25 +57,23 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   } else {
     // Classic editor
-    jQuery(document).ready(function($) {
-      /*
-      * The classic editor doesn't have the same hooks as the Gutenberg editor
-      * It also refreshes the page after saving, so we need to persist the "just published" state across page reloads
-      */
-      if (sessionStorage.getItem('onesignal_just_published')) {
-        if (sendPost && sendPost.checked) {
-          sendPost.checked = false;
-          updateUI();
-        }
-        sessionStorage.removeItem('onesignal_just_published');
+    /*
+    * The classic editor doesn't have the same hooks as the Gutenberg editor
+    * It also refreshes the page after saving, so we need to persist the "just published" state across page reloads
+    */
+    if (sessionStorage.getItem('onesignal_just_published')) {
+      if (sendPost && sendPost.checked) {
+        sendPost.checked = false;
+        updateUI();
       }
+      sessionStorage.removeItem('onesignal_just_published');
+    }
 
-      $('#publish').click(function() {
-        if (sendPost && sendPost.checked) {
-          // Set flag before page refresh
-          sessionStorage.setItem('onesignal_just_published', 'true');
-        }
-      });
+    document.getElementById('publish')?.addEventListener('click', function() {
+      if (sendPost && sendPost.checked) {
+        // Set flag before page refresh
+        sessionStorage.setItem('onesignal_just_published', 'true');
+      }
     });
   }
 });

@@ -3,11 +3,11 @@ Contributors: OneSignal
 Donate link: https://onesignal.com
 Tags: push notification, push notifications, desktop notifications, mobile notifications, chrome push, android, android notification, android notifications, android push, desktop notification, firefox, firefox push, mobile, mobile notification, notification, notifications, notify, onesignal, push, push messages, safari, safari push, web push, chrome
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.9.2
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Stable tag: 3.9.6
+License: MIT
+License URI: https://opensource.org/licenses/MIT
 
 Increase engagement and drive more repeat traffic to your WordPress site with push notifications. Now a WordPress VIP Gold Partner.
 
@@ -64,6 +64,21 @@ OneSignal is trusted by over 1.8M+ developers and marketing strategists. We powe
 [youtube https://www.youtube.com/watch?v=q1mH2kCK7LQ]
 
 == Changelog ==
+
+= 3.9.6 =
+- fix: [SDK-5950] keep custom-scheme deep links in the saved mobile URL (#446)
+- fix: [SDK-5358] remove slashes from the segment and mobile URL (#440)
+
+= 3.9.5 =
+- chore: [SDK-5913] bump "Tested up to" to WordPress 7.2 (#443)
+- fix: [SDK-5914] keep v2 settings and v3 metabox scripts working without jQuery Migrate (#444)
+
+= 3.9.4 =
+- fix: [SDK-5350] update the scheduled push when a scheduled post title or slug changes (#438)
+- fix: [SDK-5355] remove slashes from custom notification title (#437)
+
+= 3.9.3 =
+- fix: [SDK-5157] resolve Plugin Check errors in shipped files (#434)
 
 = 3.9.2 =
 - fix: derive web_push_topic from the post ID (#431)

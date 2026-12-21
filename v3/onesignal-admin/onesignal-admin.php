@@ -57,8 +57,8 @@ function onesignal_handle_settings_save() {
   // Verify user capability
   if (!current_user_can('manage_options')) {
     wp_die(
-      __('You do not have sufficient permissions to access this page.', 'onesignal'),
-      __('Permission Denied', 'onesignal'),
+      esc_html__('You do not have sufficient permissions to access this page.', 'onesignal-free-web-push-notifications'),
+      esc_html__('Permission Denied', 'onesignal-free-web-push-notifications'),
       array('response' => 403)
     );
   }
@@ -223,7 +223,18 @@ function onesignal_admin_page()
               </svg>
             </div>
             <div class="information" style="display: none;">
-              <p>Adds the specified string as extra URL parameters to your notification URL so that they can be tracked as an event by your analytics system.</p><p>For example, if you want:</p><em><li><code>utm_medium</code> to be <code>ppc</code></li><li><code>utm_source</code> to be <code>adwords</code></li><li><code>utm_campaign</code> to be <code>snow boots</code></li><li><code>utm_content</code> to be <code>durable snow boots</code></li></em><p><p>Then use the following string:</p><p><code style='word-break: break-all;'>utm_medium=ppc&utm_source=adwords&utm_campaign=snow boots&utm_content=durable snow boots</code></p>
+              <p><?php esc_html_e( 'Adds the specified string as extra URL parameters to your notification URL so that they can be tracked as an event by your analytics system.', 'onesignal-free-web-push-notifications' ); ?></p><p><?php esc_html_e( 'For example, if you want:', 'onesignal-free-web-push-notifications' ); ?></p><em><?php
+              $utm_examples = array(
+                'utm_medium'   => 'ppc',
+                'utm_source'   => 'adwords',
+                'utm_campaign' => 'snow boots',
+                'utm_content'  => 'durable snow boots',
+              );
+              foreach ( $utm_examples as $utm_key => $utm_value ) {
+                /* translators: 1: URL parameter name, 2: example parameter value */
+                printf( '<li>' . esc_html__( '%1$s to be %2$s', 'onesignal-free-web-push-notifications' ) . '</li>', '<code>' . esc_html( $utm_key ) . '</code>', '<code>' . esc_html( $utm_value ) . '</code>' );
+              }
+              ?></em><p><p><?php esc_html_e( 'Then use the following string:', 'onesignal-free-web-push-notifications' ); ?></p><p><code style='word-break: break-all;'>utm_medium=ppc&utm_source=adwords&utm_campaign=snow boots&utm_content=durable snow boots</code></p>
             </div>
             <input id="utm-params" type="text" placeholder="utm_medium=ppc&utm_source=adwords&utm_campaign=snow boots&utm_content=durable snow boots" name="utm_additional_url_params" value="<?php echo $utmParams; ?>">
         </div>
@@ -249,9 +260,23 @@ function onesignal_admin_page()
           </svg>
         </div>
         <div class="information" style="display: none;">
-            <p>Enter a comma-separated list of custom post type names. Anytime a post is published with one of the listed post types, a notification will be sent to all your users. <strong class='least-strong'>The setting</strong> <em>Automatically send a push notification when I publish a post from 3rd party plugins</em> <strong class='least-strong'>must be enabled for this feature to work</strong>."</p>
+            <p><?php
+            esc_html_e( 'Enter a comma-separated list of custom post type names. Anytime a post is published with one of the listed post types, a notification will be sent to all your users.', 'onesignal-free-web-push-notifications' );
+            echo ' ';
+            printf(
+              wp_kses(
+                /* translators: %s: name of the "3rd party plugins" setting */
+                __( '<strong class="least-strong">The setting</strong> %s <strong class="least-strong">must be enabled for this feature to work</strong>.', 'onesignal-free-web-push-notifications' ),
+                array( 'strong' => array( 'class' => array() ) )
+              ),
+              '<em>' . esc_html__( 'Automatically send a push notification when I publish a post from 3rd party plugins', 'onesignal-free-web-push-notifications' ) . '</em>'
+            );
+            ?></p>
         </div>
-        <input id="custom-post-types"type="text" placeholder="forum,reply,topic  (comma separated, no spaces between commas)" name="allowed_custom_post_types" value="<?php echo esc_attr($customPostTypes); ?>">
+        <input id="custom-post-types"type="text" placeholder="<?php
+          /* translators: Placeholder text. Keep the example post type names forum, reply, and topic in English. */
+          esc_attr_e( 'forum,reply,topic  (comma separated, no spaces between commas)', 'onesignal-free-web-push-notifications' );
+          ?>" name="allowed_custom_post_types" value="<?php echo esc_attr($customPostTypes); ?>">
       </div>
 
       <!-- Auto Send For Posts Checkbox -->
@@ -331,9 +356,12 @@ function onesignal_admin_page()
           </svg>
         </div>
         <div class="information" style="display: none;">
-          <p>If you also have a mobile app setup in OneSignal, that's separate to your Website, this will include subscribers from your Mobile app in notification sends.</p>
-          <p>You can choose a different URL(<a href="https://documentation.onesignal.com/docs/links#deep-linking">Deep Link</a>) for your Mobile app subscribers in the Post metabox.</p>
-          <p>If you do not include a different URL, it will direct them to your Website, rather than a specific page of your app.</p>
+          <p><?php esc_html_e( "If you also have a mobile app setup in OneSignal, that's separate to your Website, this will include subscribers from your Mobile app in notification sends.", 'onesignal-free-web-push-notifications' ); ?></p>
+          <p><?php
+            /* translators: 1: opening anchor tag to the OneSignal deep link documentation, 2: closing anchor tag */
+            echo wp_kses( sprintf( __( 'You can choose a different URL(%1$sDeep Link%2$s) for your Mobile app subscribers in the Post metabox.', 'onesignal-free-web-push-notifications' ), '<a href="https://documentation.onesignal.com/docs/links#deep-linking">', '</a>' ), array( 'a' => array( 'href' => array() ) ) );
+          ?></p>
+          <p><?php esc_html_e( 'If you do not include a different URL, it will direct them to your Website, rather than a specific page of your app.', 'onesignal-free-web-push-notifications' ); ?></p>
         </div>
       </div>
       <?php submit_button('Save Settings', 'primary', 'submit', true, array('id' => 'save-settings-button')); ?>

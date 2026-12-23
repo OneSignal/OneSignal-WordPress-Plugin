@@ -37,7 +37,7 @@ function onesignal_metabox($post)
   );
 
   // Make the API request, log errors, get segment names.
-  $response = wp_remote_get('https://onesignal.com/api/v1/apps/' . get_option('OneSignalWPSetting')['app_id'] . '/segments', $args);
+  $response = wp_remote_get('https://api.onesignal.com/apps/' . get_option('OneSignalWPSetting')['app_id'] . '/segments', $args);
 
   if (is_wp_error($response)) {
       error_log('API request failed: ' . $response->get_error_message());

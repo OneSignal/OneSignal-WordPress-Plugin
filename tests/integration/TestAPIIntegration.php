@@ -225,7 +225,7 @@ class Test_OneSignal_API_Integration extends TestCase {
             ));
 
         // Mock successful API response
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array(
                 'id' => 'notification-abc-123',
@@ -254,7 +254,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * Test API notification with custom options
      */
     public function test_notification_with_custom_options() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array('id' => 'custom-notification-456'))
         ));
@@ -284,7 +284,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * Test web_push_topic is derived from the post ID
      */
     public function test_web_push_topic_derived_from_post_id() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array('id' => 'topic-notification-123'))
         ));
@@ -299,7 +299,7 @@ class Test_OneSignal_API_Integration extends TestCase {
 
         onesignal_create_notification($post);
 
-        $captured_args = self::$captured_request_args['wp_remote_post']['https://onesignal.com/api/v1/notifications'];
+        $captured_args = self::$captured_request_args['wp_remote_post']['https://api.onesignal.com/notifications'];
         $body = json_decode($captured_args['body'], true);
 
         $this->assertSame('post-314', $body['web_push_topic']);
@@ -309,7 +309,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * Test web_push_topic is unaffected by custom notification options
      */
     public function test_web_push_topic_ignores_custom_options() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array('id' => 'topic-notification-456'))
         ));
@@ -330,7 +330,7 @@ class Test_OneSignal_API_Integration extends TestCase {
 
         onesignal_create_notification($post, $custom_options);
 
-        $captured_args = self::$captured_request_args['wp_remote_post']['https://onesignal.com/api/v1/notifications'];
+        $captured_args = self::$captured_request_args['wp_remote_post']['https://api.onesignal.com/notifications'];
         $body = json_decode($captured_args['body'], true);
 
         $this->assertSame('post-271', $body['web_push_topic']);
@@ -343,7 +343,7 @@ class Test_OneSignal_API_Integration extends TestCase {
     public function test_api_error_handling() {
         // Mock API error response
         $error = new WP_Error('http_request_failed', 'Connection timeout');
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', $error);
+        $this->mock_http_request('https://api.onesignal.com/notifications', $error);
 
         $post = (object) array(
             'ID' => 300,
@@ -366,7 +366,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      */
     public function test_api_non_200_response() {
         // Mock 400 Bad Request
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 400),
             'body' => json_encode(array('errors' => array('Invalid app_id')))
         ));
@@ -394,7 +394,7 @@ class Test_OneSignal_API_Integration extends TestCase {
 
         // Mock successful cancellation
         $this->mock_http_request(
-            'https://onesignal.com/api/v1/notifications/' . $notification_id . '?app_id=test-app-id',
+            'https://api.onesignal.com/notifications/' . $notification_id . '?app_id=test-app-id',
             array(
                 'response' => array('code' => 200),
                 'body' => json_encode(array('success' => true))
@@ -413,7 +413,7 @@ class Test_OneSignal_API_Integration extends TestCase {
 
         // Mock failed cancellation
         $this->mock_http_request(
-            'https://onesignal.com/api/v1/notifications/' . $notification_id . '?app_id=test-app-id',
+            'https://api.onesignal.com/notifications/' . $notification_id . '?app_id=test-app-id',
             array(
                 'response' => array('code' => 404),
                 'body' => json_encode(array('errors' => array('Notification not found')))
@@ -492,7 +492,7 @@ class Test_OneSignal_API_Integration extends TestCase {
 
         // Mock cancellation of old notification
         $this->mock_http_request(
-            'https://onesignal.com/api/v1/notifications/' . $old_notification_id . '?app_id=test-app-id',
+            'https://api.onesignal.com/notifications/' . $old_notification_id . '?app_id=test-app-id',
             array(
                 'response' => array('code' => 200),
                 'body' => json_encode(array('success' => true))
@@ -500,7 +500,7 @@ class Test_OneSignal_API_Integration extends TestCase {
         );
 
         // Mock creation of new notification
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array('id' => $new_notification_id))
         ));
@@ -534,7 +534,7 @@ class Test_OneSignal_API_Integration extends TestCase {
                 'send_to_mobile_platforms' => 0
             ));
 
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array('id' => 'utm-notification-123'))
         ));
@@ -559,7 +559,7 @@ class Test_OneSignal_API_Integration extends TestCase {
     public function test_notification_response_parsing() {
         $notification_id = 'parsed-notification-999';
 
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array(
                 'id' => $notification_id,
@@ -588,7 +588,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      */
     public function test_sdk_wrapper_header_in_notification_creation() {
         // Mock successful API response
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', array(
+        $this->mock_http_request('https://api.onesignal.com/notifications', array(
             'response' => array('code' => 200),
             'body' => json_encode(array('id' => 'test-header-notification'))
         ));
@@ -604,7 +604,7 @@ class Test_OneSignal_API_Integration extends TestCase {
         onesignal_create_notification($post);
 
         // Verify the header is present in the captured request
-        $url = 'https://onesignal.com/api/v1/notifications';
+        $url = 'https://api.onesignal.com/notifications';
         $this->assertArrayHasKey('wp_remote_post', self::$captured_request_args, 'wp_remote_post should have been called');
         $this->assertArrayHasKey($url, self::$captured_request_args['wp_remote_post'], 'Request should have been made to notifications endpoint');
         
@@ -619,7 +619,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      */
     public function test_sdk_wrapper_header_in_notification_cancellation() {
         $notification_id = 'cancel-header-test-123';
-        $url = 'https://onesignal.com/api/v1/notifications/' . $notification_id . '?app_id=test-app-id';
+        $url = 'https://api.onesignal.com/notifications/' . $notification_id . '?app_id=test-app-id';
 
         // Mock successful cancellation response
         $this->mock_http_request($url, array(
@@ -646,7 +646,7 @@ class Test_OneSignal_API_Integration extends TestCase {
         // This test would require loading the metabox file and calling the metabox function
         // For now, we'll test the pattern by directly calling wp_remote_get with the expected args
         $app_id = 'test-app-id';
-        $url = 'https://onesignal.com/api/v1/apps/' . $app_id . '/segments';
+        $url = 'https://api.onesignal.com/apps/' . $app_id . '/segments';
         
         // Mock the segments API response
         $this->mock_http_request($url, array(
@@ -693,7 +693,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * Test store_send_notice stores status='success' and the notification ID as detail.
      */
     public function test_store_notice_success_status() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 200],
             'body'     => json_encode(['id' => 'notif-success-123']),
         ]);
@@ -716,7 +716,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * Test store_send_notice stores status='scheduled' for a future post date.
      */
     public function test_store_notice_scheduled_status() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 200],
             'body'     => json_encode(['id' => 'notif-scheduled-456']),
         ]);
@@ -740,7 +740,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * when the API returns 200 but no recipients (string error in errors[0]).
      */
     public function test_store_notice_warning_status_with_string_error() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 200],
             'body'     => json_encode(['id' => '', 'errors' => ['All included players are not subscribed']]),
         ]);
@@ -766,7 +766,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * when the API returns 200 with no id and no usable errors array.
      */
     public function test_store_notice_warning_status_fallback_message() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 200],
             'body'     => json_encode(['id' => '']),
         ]);
@@ -790,7 +790,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      */
     public function test_store_notice_error_status_on_wp_error() {
         $error = new WP_Error('http_request_failed', 'Connection timeout');
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', $error);
+        $this->mock_http_request('https://api.onesignal.com/notifications', $error);
 
         $post = (object) [
             'ID'            => 1005,
@@ -810,7 +810,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * Test that slashes WordPress adds to $_POST are removed from the custom title and content.
      */
     public function test_custom_title_and_content_from_post_data_are_unslashed() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 200],
             'body'     => json_encode(['id' => 'unslashed-notification-789']),
         ]);
@@ -833,7 +833,7 @@ class Test_OneSignal_API_Integration extends TestCase {
             unset($_POST['os_update'], $_POST['os_title'], $_POST['os_content']);
         }
 
-        $captured_args = self::$captured_request_args['wp_remote_post']['https://onesignal.com/api/v1/notifications'];
+        $captured_args = self::$captured_request_args['wp_remote_post']['https://api.onesignal.com/notifications'];
         $body = json_decode($captured_args['body'], true);
 
         $this->assertSame("'Breaking' news: it's here", $body['headings']['en']);
@@ -852,7 +852,7 @@ class Test_OneSignal_API_Integration extends TestCase {
             'notification_on_post'     => 1,
         ];
 
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 200],
             'body'     => json_encode(['id' => 'unslashed-notification-790']),
         ]);
@@ -876,7 +876,7 @@ class Test_OneSignal_API_Integration extends TestCase {
             unset($test_get_option_overrides['OneSignalWPSetting']);
         }
 
-        $captured_args = self::$captured_request_args['wp_remote_post']['https://onesignal.com/api/v1/notifications'];
+        $captured_args = self::$captured_request_args['wp_remote_post']['https://api.onesignal.com/notifications'];
         $body = json_decode($captured_args['body'], true);
 
         $this->assertSame([" Ramon's  <VIP> readers "], $body['included_segments']);
@@ -900,7 +900,7 @@ class Test_OneSignal_API_Integration extends TestCase {
                 return true;
             });
 
-        $cancel_url = 'https://onesignal.com/api/v1/notifications/' . $notification_id . '?app_id=test-app-id';
+        $cancel_url = 'https://api.onesignal.com/notifications/' . $notification_id . '?app_id=test-app-id';
         $this->mock_http_request($cancel_url, [
             'response' => ['code' => 200],
             'body'     => json_encode(['success' => true]),
@@ -983,7 +983,7 @@ class Test_OneSignal_API_Integration extends TestCase {
      * when the API returns a non-200 response with a string errors[0].
      */
     public function test_store_notice_error_status_on_non_200() {
-        $this->mock_http_request('https://onesignal.com/api/v1/notifications', [
+        $this->mock_http_request('https://api.onesignal.com/notifications', [
             'response' => ['code' => 400, 'message' => 'Bad Request'],
             'body'     => json_encode(['errors' => ['Invalid app_id']]),
         ]);
@@ -1002,7 +1002,7 @@ class Test_OneSignal_API_Integration extends TestCase {
         $this->assertSame('Invalid app_id', $this->lastTransient['detail']);
     }
 
-    private const NOTIFICATIONS_URL = 'https://onesignal.com/api/v1/notifications';
+    private const NOTIFICATIONS_URL = 'https://api.onesignal.com/notifications';
 
     /**
      * Mocks the WordPress functions that onesignal_handle_scheduled_post_update calls,

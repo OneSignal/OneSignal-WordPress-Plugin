@@ -48,6 +48,7 @@ exclude_options=(
     "--exclude=vendor/"
     "--exclude=tests/"
     "--exclude=phpunit.xml"
+    "--exclude=phpcs.xml.dist"
     "--exclude=composer.json"
     "--exclude=composer.lock"
     "--exclude=.phpunit.result.cache"

@@ -87,6 +87,17 @@ class Test_OneSignal_Send_Notice extends TestCase {
         $this->assertStringNotContainsString('<script>', $output);
     }
 
+    public function test_warning_notice_escapes_reason() {
+        $this->mock_screen(false);
+        $this->mock_notice('warning', '<script>alert(1)</script>');
+
+        $output = $this->render_notice();
+
+        $this->assertStringContainsString('notice-warning', $output);
+        $this->assertStringContainsString('Push notification not sent: &lt;script&gt;alert(1)&lt;/script&gt;', $output);
+        $this->assertStringNotContainsString('<script>', $output);
+    }
+
     public function test_success_notice_links_to_dashboard() {
         $this->mock_screen(false);
         $this->mock_notice('success', 'notification-id');

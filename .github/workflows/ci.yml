@@ -45,7 +45,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -64,7 +64,8 @@ jobs:
         run: |
           wp i18n make-pot . "$RUNNER_TEMP/onesignal.pot" \
             --domain=onesignal-free-web-push-notifications \
-            --exclude=vendor,tests,sdk_files 2> "$RUNNER_TEMP/make-pot.log"
+            --exclude=vendor,tests,sdk_files 2> "$RUNNER_TEMP/make-pot.log" \
+            || { cat "$RUNNER_TEMP/make-pot.log"; exit 1; }
           cat "$RUNNER_TEMP/make-pot.log"
           if grep -q '^Warning' "$RUNNER_TEMP/make-pot.log"; then
             echo "::error::make-pot reported warnings"

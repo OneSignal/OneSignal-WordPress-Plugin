@@ -7,7 +7,7 @@ function onesignal_handle_export()
     if (isset($_POST['plugin_action']) && $_POST['plugin_action'] === 'export_settings') {
 
         if (!check_admin_referer('onesignal_export_nonce')) {
-            wp_die(esc_html__('Security check failed', 'onesignal-push'));
+            wp_die(esc_html__('Security check failed', 'onesignal-free-web-push-notifications'));
         }
 
         $settings = get_option('OneSignalWPSetting');

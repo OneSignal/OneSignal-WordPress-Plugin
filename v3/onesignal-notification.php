@@ -184,7 +184,7 @@ function onesignal_build_dashboard_link($url, $label)
 {
     if (empty($url)) return '';
     return ' <a href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer">'
-        . esc_html__($label, 'onesignal')
+        . esc_html($label)
         . '</a>';
 }
 
@@ -226,20 +226,21 @@ function onesignal_display_send_notice()
 
     switch ($notice['status']) {
         case 'success':
-            $link    = onesignal_build_dashboard_link($dashboard_url, 'View the notification in the OneSignal Dashboard.');
-            $message = __('Push notification sent successfully.', 'onesignal') . $link;
+            $link    = onesignal_build_dashboard_link($dashboard_url, __('View the notification in the OneSignal Dashboard.', 'onesignal-free-web-push-notifications'));
+            $message = esc_html__('Push notification sent successfully.', 'onesignal-free-web-push-notifications') . $link;
             $type    = 'success';
             break;
         case 'scheduled':
-            $link    = onesignal_build_dashboard_link($dashboard_url, 'View the scheduled notification in the OneSignal Dashboard.');
-            $message = __('Push notification scheduled.', 'onesignal')
+            $link    = onesignal_build_dashboard_link($dashboard_url, __('View the scheduled notification in the OneSignal Dashboard.', 'onesignal-free-web-push-notifications'));
+            $message = esc_html__('Push notification scheduled.', 'onesignal-free-web-push-notifications')
                 . $link . ' '
-                . __('If you change the scheduled post time, title, or slug in WordPress, the existing notification will be cancelled and a new one created.', 'onesignal');
+                . esc_html__('If you change the scheduled post time, title, or slug in WordPress, the existing notification will be cancelled and a new one created.', 'onesignal-free-web-push-notifications');
             $type    = 'info';
             break;
         case 'warning':
             $message = sprintf(
-                __('Push notification not sent: %s', 'onesignal'),
+                /* translators: %s: reason the notification was not sent */
+                esc_html__('Push notification not sent: %s', 'onesignal-free-web-push-notifications'),
                 esc_html($detail)
             );
             $type = 'warning';
@@ -247,7 +248,8 @@ function onesignal_display_send_notice()
         case 'error':
         default:
             $message = sprintf(
-                __('Push notification failed to send: %s', 'onesignal'),
+                /* translators: %s: error message from the OneSignal API */
+                esc_html__('Push notification failed to send: %s', 'onesignal-free-web-push-notifications'),
                 esc_html($detail)
             );
             $type = 'error';
@@ -298,6 +300,7 @@ function onesignal_enqueue_block_editor_notice()
         filemtime($script_path),
         true
     );
+    wp_set_script_translations('onesignal-block-editor-notice', 'onesignal-free-web-push-notifications');
     wp_localize_script('onesignal-block-editor-notice', 'onesignalNotice', array(
         'nonce'  => wp_create_nonce('onesignal_notice_nonce'),
         'ajaxUrl' => admin_url('admin-ajax.php'),

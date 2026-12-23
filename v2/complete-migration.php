@@ -8,7 +8,7 @@ function onesignal_complete_migration()
 
         // Security check
         if (!check_admin_referer('onesignal_migration_nonce')) {
-            wp_die(esc_html__('Security check failed', 'onesignal-push'));
+            wp_die(esc_html__('Security check failed', 'onesignal-free-web-push-notifications'));
         }
 
         // Mark the plugin as migrated

@@ -8,7 +8,14 @@ add_action('admin_menu', 'onesignal_admin_menu');
 
 function onesignal_admin_menu()
 {
-  add_menu_page('OneSignal - Push Notifications', 'OneSignal', 'manage_options', 'onesignal-admin-page.php', 'onesignal_admin_page', 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xNDkuNzAyIDAuMDAwMjg4MzI0QzY2Ljk0NDQgMC4xNjEyMDYgLTAuNDY4ODA1IDY4LjEwODkgMC4wMDI0NTU4NSAxNTAuODY3QzAuNDE2MjQ2IDIyOC4xNTkgNTkuMzU4MyAyOTEuNjEzIDEzNC43NiAyOTkuMjIyQzEzNSAyOTkuMjQ2IDEzNS4yNDMgMjk5LjIxOSAxMzUuNDczIDI5OS4xNDRDMTM1LjcwMiAyOTkuMDY4IDEzNS45MTMgMjk4Ljk0NSAxMzYuMDkyIDI5OC43ODJDMTM2LjI3MSAyOTguNjIgMTM2LjQxNCAyOTguNDIxIDEzNi41MTEgMjk4LjJDMTM2LjYwOCAyOTcuOTc5IDEzNi42NTggMjk3LjczOSAxMzYuNjU2IDI5Ny40OThWMTQ5Ljk5OUgxMjUuMDM2QzEyNC41NzkgMTQ5Ljk5OSAxMjQuMTQgMTQ5LjgxNyAxMjMuODE3IDE0OS40OTRDMTIzLjQ5MyAxNDkuMTcxIDEyMy4zMTIgMTQ4LjczMiAxMjMuMzEyIDE0OC4yNzVWMTI1LjAyMkMxMjMuMzEyIDEyNC41NjUgMTIzLjQ5MyAxMjQuMTI2IDEyMy44MTcgMTIzLjgwM0MxMjQuMTQgMTIzLjQ4IDEyNC41NzkgMTIzLjI5OCAxMjUuMDM2IDEyMy4yOThIMTYxLjYyMkMxNjIuMDc5IDEyMy4yOTggMTYyLjUxOCAxMjMuNDggMTYyLjg0MSAxMjMuODAzQzE2My4xNjQgMTI0LjEyNiAxNjMuMzQ2IDEyNC41NjUgMTYzLjM0NiAxMjUuMDIyVjI5Ny40OThDMTYzLjM0NSAyOTcuNzM5IDE2My4zOTQgMjk3Ljk3OCAxNjMuNDkxIDI5OC4xOThDMTYzLjU4OCAyOTguNDE5IDE2My43MyAyOTguNjE3IDE2My45MDggMjk4Ljc4QzE2NC4wODcgMjk4Ljk0MiAxNjQuMjk3IDI5OS4wNjYgMTY0LjUyNiAyOTkuMTQyQzE2NC43NTQgMjk5LjIxOCAxNjQuOTk3IDI5OS4yNDUgMTY1LjIzNyAyOTkuMjIyQzI0MC45MiAyOTEuNTg0IDMwMCAyMjcuNjk0IDMwMCAxNDkuOTk5QzMwMCA2Ny4wNTcyIDIzMi42NzkgLTAuMTYwNjMgMTQ5LjcwMiAwLjAwMDI4ODMyNFpNMTkyLjM2OSAyNjUuODAzQzE5Mi4xMDkgMjY1Ljg5NSAxOTEuODMgMjY1LjkyMyAxOTEuNTU3IDI2NS44ODVDMTkxLjI4NCAyNjUuODQ3IDE5MS4wMjMgMjY1Ljc0NCAxOTAuNzk4IDI2NS41ODVDMTkwLjU3MyAyNjUuNDI1IDE5MC4zODkgMjY1LjIxNCAxOTAuMjYzIDI2NC45NjlDMTkwLjEzNiAyNjQuNzI0IDE5MC4wNyAyNjQuNDUyIDE5MC4wNyAyNjQuMTc2VjIzOS41NTZDMTkwLjA3MSAyMzkuMDY2IDE5MC4yMTEgMjM4LjU4NyAxOTAuNDczIDIzOC4xNzRDMTkwLjczNiAyMzcuNzYxIDE5MS4xMSAyMzcuNDMxIDE5MS41NTMgMjM3LjIyMkMyMDguMDI0IDIyOS4zNTkgMjIxLjkzNSAyMTYuOTk2IDIzMS42NzcgMjAxLjU2MkMyNDEuNDIgMTg2LjEyNyAyNDYuNTk3IDE2OC4yNTEgMjQ2LjYxIDE0OS45OTlDMjQ2LjYxIDk2LjIyMzYgMjAyLjQ0OSA1Mi41NzQ2IDE0OC40OTUgNTMuNDAyMUM5Ny4xNzQgNTQuMTgzNyA1NS4wNzY3IDk1LjU1NjkgNTMuNDM4OCAxNDYuODU1QzUyLjgzOTkgMTY1LjYzNSA1Ny43MjQ4IDE4NC4xODIgNjcuNDk2MyAyMDAuMjMxQzc3LjI2NzcgMjE2LjI3OSA5MS41MDI3IDIyOS4xMzMgMTA4LjQ2MSAyMzcuMjIyQzEwOC45MDUgMjM3LjQzMSAxMDkuMjggMjM3Ljc2MSAxMDkuNTQzIDIzOC4xNzRDMTA5LjgwNyAyMzguNTg3IDEwOS45NDggMjM5LjA2NiAxMDkuOTUgMjM5LjU1NlYyNjQuMTgyQzEwOS45NSAyNjQuNDU4IDEwOS44ODQgMjY0LjczIDEwOS43NTcgMjY0Ljk3NUMxMDkuNjMgMjY1LjIyIDEwOS40NDcgMjY1LjQzMSAxMDkuMjIxIDI2NS41OUMxMDguOTk2IDI2NS43NSAxMDguNzM2IDI2NS44NTMgMTA4LjQ2MyAyNjUuODkxQzEwOC4xODkgMjY1LjkyOSAxMDcuOTExIDI2NS45IDEwNy42NTEgMjY1LjgwOEM2MC4xMjg0IDI0OC4zNzcgMjYuMjE0OSAyMDIuNDcgMjYuNzAzNCAxNDguODVDMjcuMzA2OCA4MS44Njc0IDgyLjAyNDggMjcuMjE4NCAxNDkuMDMgMjYuNzAxMkMyMTcuNDYgMjYuMTcyNSAyNzMuMjk5IDgxLjY4OTIgMjczLjI5OSAxNDkuOTk5QzI3My4yOTkgMjAzLjExOSAyMzkuNTM1IDI0OC40OTggMTkyLjM2OSAyNjUuODAzWiIgZmlsbD0iI0U1NEI0RCIvPgo8L3N2Zz4K', 81);
+  add_menu_page(
+    __( 'OneSignal - Push Notifications', 'onesignal-free-web-push-notifications' ),
+    __( 'OneSignal', 'onesignal-free-web-push-notifications' ),
+    'manage_options',
+    'onesignal-admin-page.php',
+    'onesignal_admin_page',
+    'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xNDkuNzAyIDAuMDAwMjg4MzI0QzY2Ljk0NDQgMC4xNjEyMDYgLTAuNDY4ODA1IDY4LjEwODkgMC4wMDI0NTU4NSAxNTAuODY3QzAuNDE2MjQ2IDIyOC4xNTkgNTkuMzU4MyAyOTEuNjEzIDEzNC43NiAyOTkuMjIyQzEzNSAyOTkuMjQ2IDEzNS4yNDMgMjk5LjIxOSAxMzUuNDczIDI5OS4xNDRDMTM1LjcwMiAyOTkuMDY4IDEzNS45MTMgMjk4Ljk0NSAxMzYuMDkyIDI5OC43ODJDMTM2LjI3MSAyOTguNjIgMTM2LjQxNCAyOTguNDIxIDEzNi41MTEgMjk4LjJDMTM2LjYwOCAyOTcuOTc5IDEzNi42NTggMjk3LjczOSAxMzYuNjU2IDI5Ny40OThWMTQ5Ljk5OUgxMjUuMDM2QzEyNC41NzkgMTQ5Ljk5OSAxMjQuMTQgMTQ5LjgxNyAxMjMuODE3IDE0OS40OTRDMTIzLjQ5MyAxNDkuMTcxIDEyMy4zMTIgMTQ4LjczMiAxMjMuMzEyIDE0OC4yNzVWMTI1LjAyMkMxMjMuMzEyIDEyNC41NjUgMTIzLjQ5MyAxMjQuMTI2IDEyMy44MTcgMTIzLjgwM0MxMjQuMTQgMTIzLjQ4IDEyNC41NzkgMTIzLjI5OCAxMjUuMDM2IDEyMy4yOThIMTYxLjYyMkMxNjIuMDc5IDEyMy4yOTggMTYyLjUxOCAxMjMuNDggMTYyLjg0MSAxMjMuODAzQzE2My4xNjQgMTI0LjEyNiAxNjMuMzQ2IDEyNC41NjUgMTYzLjM0NiAxMjUuMDIyVjI5Ny40OThDMTYzLjM0NSAyOTcuNzM5IDE2My4zOTQgMjk3Ljk3OCAxNjMuNDkxIDI5OC4xOThDMTYzLjU4OCAyOTguNDE5IDE2My43MyAyOTguNjE3IDE2My45MDggMjk4Ljc4QzE2NC4wODcgMjk4Ljk0MiAxNjQuMjk3IDI5OS4wNjYgMTY0LjUyNiAyOTkuMTQyQzE2NC43NTQgMjk5LjIxOCAxNjQuOTk3IDI5OS4yNDUgMTY1LjIzNyAyOTkuMjIyQzI0MC45MiAyOTEuNTg0IDMwMCAyMjcuNjk0IDMwMCAxNDkuOTk5QzMwMCA2Ny4wNTcyIDIzMi42NzkgLTAuMTYwNjMgMTQ5LjcwMiAwLjAwMDI4ODMyNFpNMTkyLjM2OSAyNjUuODAzQzE5Mi4xMDkgMjY1Ljg5NSAxOTEuODMgMjY1LjkyMyAxOTEuNTU3IDI2NS44ODVDMTkxLjI4NCAyNjUuODQ3IDE5MS4wMjMgMjY1Ljc0NCAxOTAuNzk4IDI2NS41ODVDMTkwLjU3MyAyNjUuNDI1IDE5MC4zODkgMjY1LjIxNCAxOTAuMjYzIDI2NC45NjlDMTkwLjEzNiAyNjQuNzI0IDE5MC4wNyAyNjQuNDUyIDE5MC4wNyAyNjQuMTc2VjIzOS41NTZDMTkwLjA3MSAyMzkuMDY2IDE5MC4yMTEgMjM4LjU4NyAxOTAuNDczIDIzOC4xNzRDMTkwLjczNiAyMzcuNzYxIDE5MS4xMSAyMzcuNDMxIDE5MS41NTMgMjM3LjIyMkMyMDguMDI0IDIyOS4zNTkgMjIxLjkzNSAyMTYuOTk2IDIzMS42NzcgMjAxLjU2MkMyNDEuNDIgMTg2LjEyNyAyNDYuNTk3IDE2OC4yNTEgMjQ2LjYxIDE0OS45OTlDMjQ2LjYxIDk2LjIyMzYgMjAyLjQ0OSA1Mi41NzQ2IDE0OC40OTUgNTMuNDAyMUM5Ny4xNzQgNTQuMTgzNyA1NS4wNzY3IDk1LjU1NjkgNTMuNDM4OCAxNDYuODU1QzUyLjgzOTkgMTY1LjYzNSA1Ny43MjQ4IDE4NC4xODIgNjcuNDk2MyAyMDAuMjMxQzc3LjI2NzcgMjE2LjI3OSA5MS41MDI3IDIyOS4xMzMgMTA4LjQ2MSAyMzcuMjIyQzEwOC45MDUgMjM3LjQzMSAxMDkuMjggMjM3Ljc2MSAxMDkuNTQzIDIzOC4xNzRDMTA5LjgwNyAyMzguNTg3IDEwOS45NDggMjM5LjA2NiAxMDkuOTUgMjM5LjU1NlYyNjQuMTgyQzEwOS45NSAyNjQuNDU4IDEwOS44ODQgMjY0LjczIDEwOS43NTcgMjY0Ljk3NUMxMDkuNjMgMjY1LjIyIDEwOS40NDcgMjY1LjQzMSAxMDkuMjIxIDI2NS41OUMxMDguOTk2IDI2NS43NSAxMDguNzM2IDI2NS44NTMgMTA4LjQ2MyAyNjUuODkxQzEwOC4xODkgMjY1LjkyOSAxMDcuOTExIDI2NS45IDEwNy42NTEgMjY1LjgwOEM2MC4xMjg0IDI0OC4zNzcgMjYuMjE0OSAyMDIuNDcgMjYuNzAzNCAxNDguODVDMjcuMzA2OCA4MS44Njc0IDgyLjAyNDggMjcuMjE4NCAxNDkuMDMgMjYuNzAxMkMyMTcuNDYgMjYuMTcyNSAyNzMuMjk5IDgxLjY4OTIgMjczLjI5OSAxNDkuOTk5QzI3My4yOTkgMjAzLjExOSAyMzkuNTM1IDI0OC40OTggMTkyLjM2OSAyNjUuODAzWiIgZmlsbD0iI0U1NEI0RCIvPgo8L3N2Zz4K',
+    81);
 }
 
 // Load style for page
@@ -50,8 +57,8 @@ function onesignal_handle_settings_save() {
   // Verify user capability
   if (!current_user_can('manage_options')) {
     wp_die(
-      __('You do not have sufficient permissions to access this page.', 'onesignal'),
-      __('Permission Denied', 'onesignal'),
+      esc_html__('You do not have sufficient permissions to access this page.', 'onesignal-free-web-push-notifications'),
+      esc_html__('Permission Denied', 'onesignal-free-web-push-notifications'),
       array('response' => 403)
     );
   }
@@ -128,13 +135,13 @@ function onesignal_admin_page()
 ?>
   <header><img src="<?php echo plugins_url('/images/onesignal.svg', __FILE__); ?>"></header>
   <div class="os-content">
-    <h2>Settings</h2>
+    <h2><?php esc_html_e( 'Settings', 'onesignal-free-web-push-notifications' ); ?></h2>
     <?php
     if ($is_new_install) {
     ?>
     <div style="margin-bottom: 20px;">
       <span style="margin-bottom:35px;color:#E54B4D; font-weight:700;">
-        <a href="https://documentation.onesignal.com/docs/wordpress" target="_blank">Getting Started →	</a>
+        <a href="https://documentation.onesignal.com/docs/wordpress" target="_blank"><?php esc_html_e( 'Getting Started →', 'onesignal-free-web-push-notifications' ); ?></a>
       </span>
     </div>
     <?php
@@ -142,7 +149,7 @@ function onesignal_admin_page()
     ?>
     <form method="post">
       <?php wp_nonce_field('onesignal_v3_save_settings', 'onesignal_v3_settings_nonce'); ?>
-      <label for="appid">OneSignal App ID</label>
+      <label for="appid"><?php esc_html_e( 'OneSignal App ID', 'onesignal-free-web-push-notifications' ); ?></label>
       <div class="input-with-icon">
         <input type="text" id="appid" name="onesignal_app_id"
               value="<?php echo esc_attr(get_option('OneSignalWPSetting')['app_id'] ?? ''); ?>" />
@@ -154,17 +161,18 @@ function onesignal_admin_page()
         </span>
       </div>
 
-      <label for="apikey">OneSignal REST API Key
+      <label for="apikey"><?php esc_html_e( 'OneSignal REST API Key', 'onesignal-free-web-push-notifications' ); ?>
           <?php
           $apiKey = get_option('OneSignalWPSetting')['app_rest_api_key'] ?? '';
           if (!empty($apiKey)) {
               // Display the API key type
-              echo '<span class="api-key-badge api-key-type-'.strtolower(onesignal_get_api_key_type()).'">' . onesignal_get_api_key_type() . ' API Key</span>';
+              /* translators: %s: API key type (Legacy or Rich) */
+              echo '<span class="api-key-badge api-key-type-'.strtolower(onesignal_get_api_key_type()).'">' . esc_html( sprintf( __( '%s API Key', 'onesignal-free-web-push-notifications' ), onesignal_get_api_key_type() ) ) . '</span>';
           }
           ?>
       </label>
       <div class="input-with-icon">
-        <input type="password" id="apikey" name="onesignal_rest_api_key" placeholder="Enter a REST API Key to update" />
+        <input type="password" id="apikey" name="onesignal_rest_api_key" placeholder="<?php esc_attr_e( 'Enter a REST API Key to update', 'onesignal-free-web-push-notifications' ); ?>" />
         <span class="validation-icon">
           <?php
           $apiKey = get_option('OneSignalWPSetting')['app_rest_api_key'] ?? '';
@@ -185,15 +193,16 @@ function onesignal_admin_page()
             // Hide the rest of the key with asterisks
             $hiddenKey = str_repeat('*', strlen($apiKey) - 4) . $lastFour;
 
-            echo 'Current Key: ' . $hiddenKey;
+            /* translators: %s: Masked API key */
+            echo esc_html( sprintf( __( 'Current Key: %s', 'onesignal-free-web-push-notifications' ), $hiddenKey ) );
         } else {
-            echo '❌ Please enter your REST API Key';
+            echo '❌ ' . esc_html__( 'Please enter your REST API Key', 'onesignal-free-web-push-notifications' );
         }
         ?>
       </p>
-      <p class="help-text">The REST API Key is hidden for security reasons. Enter a new key to update.</p>
+      <p class="help-text"><?php esc_html_e( 'The REST API Key is hidden for security reasons. Enter a new key to update.', 'onesignal-free-web-push-notifications' ); ?></p>
 
-      <h3>Advanced Settings</h3>
+      <h3><?php esc_html_e( 'Advanced Settings', 'onesignal-free-web-push-notifications' ); ?></h3>
       <div class="ui borderless shadowless segment">
       <?php
         $oneSignalSettings = get_option('OneSignalWPSetting');
@@ -205,8 +214,8 @@ function onesignal_admin_page()
         }
         ?>
         <div class="field utm-params">
-            <label>Additional Notification URL Parameters</label>
-            <div class="help" aria-label="More information">
+            <label><?php esc_html_e( 'Additional Notification URL Parameters', 'onesignal-free-web-push-notifications' ); ?></label>
+            <div class="help" aria-label="<?php esc_attr_e( 'More information', 'onesignal-free-web-push-notifications' ); ?>">
               <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
                 <g fill="currentColor">
                   <path d="M8 0a8 8 0 108 8 8.009 8.009 0 00-8-8zm0 12.667a1 1 0 110-2 1 1 0 010 2zm1.067-4.054a.667.667 0 00-.4.612.667.667 0 01-1.334 0 2 2 0 011.2-1.834A1.333 1.333 0 106.667 6.17a.667.667 0 01-1.334 0 2.667 2.667 0 113.734 2.444z"></path>
@@ -214,7 +223,18 @@ function onesignal_admin_page()
               </svg>
             </div>
             <div class="information" style="display: none;">
-              <p>Adds the specified string as extra URL parameters to your notification URL so that they can be tracked as an event by your analytics system.</p><p>For example, if you want:</p><em><li><code>utm_medium</code> to be <code>ppc</code></li><li><code>utm_source</code> to be <code>adwords</code></li><li><code>utm_campaign</code> to be <code>snow boots</code></li><li><code>utm_content</code> to be <code>durable snow boots</code></li></em><p><p>Then use the following string:</p><p><code style='word-break: break-all;'>utm_medium=ppc&utm_source=adwords&utm_campaign=snow boots&utm_content=durable snow boots</code></p>
+              <p><?php esc_html_e( 'Adds the specified string as extra URL parameters to your notification URL so that they can be tracked as an event by your analytics system.', 'onesignal-free-web-push-notifications' ); ?></p><p><?php esc_html_e( 'For example, if you want:', 'onesignal-free-web-push-notifications' ); ?></p><em><?php
+              $utm_examples = array(
+                'utm_medium'   => 'ppc',
+                'utm_source'   => 'adwords',
+                'utm_campaign' => 'snow boots',
+                'utm_content'  => 'durable snow boots',
+              );
+              foreach ( $utm_examples as $utm_key => $utm_value ) {
+                /* translators: 1: URL parameter name, 2: example parameter value */
+                printf( '<li>' . esc_html__( '%1$s to be %2$s', 'onesignal-free-web-push-notifications' ) . '</li>', '<code>' . esc_html( $utm_key ) . '</code>', '<code>' . esc_html( $utm_value ) . '</code>' );
+              }
+              ?></em><p><p><?php esc_html_e( 'Then use the following string:', 'onesignal-free-web-push-notifications' ); ?></p><p><code style='word-break: break-all;'>utm_medium=ppc&utm_source=adwords&utm_campaign=snow boots&utm_content=durable snow boots</code></p>
             </div>
             <input id="utm-params" type="text" placeholder="utm_medium=ppc&utm_source=adwords&utm_campaign=snow boots&utm_content=durable snow boots" name="utm_additional_url_params" value="<?php echo $utmParams; ?>">
         </div>
@@ -231,8 +251,8 @@ function onesignal_admin_page()
         ?>
       <br>
       <div class="field custom-post-types">
-        <label>Additional Custom Post Types for Automatic Notifications Created From Plugins</label>
-        <div class="help" aria-label="More information">
+        <label><?php esc_html_e( 'Additional Custom Post Types for Automatic Notifications Created From Plugins', 'onesignal-free-web-push-notifications' ); ?></label>
+        <div class="help" aria-label="<?php esc_attr_e( 'More information', 'onesignal-free-web-push-notifications' ); ?>">
           <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
             <g fill="currentColor">
               <path d="M8 0a8 8 0 108 8 8.009 8.009 0 00-8-8zm0 12.667a1 1 0 110-2 1 1 0 010 2zm1.067-4.054a.667.667 0 00-.4.612.667.667 0 01-1.334 0 2 2 0 011.2-1.834A1.333 1.333 0 106.667 6.17a.667.667 0 01-1.334 0 2.667 2.667 0 113.734 2.444z"></path>
@@ -240,9 +260,23 @@ function onesignal_admin_page()
           </svg>
         </div>
         <div class="information" style="display: none;">
-            <p>Enter a comma-separated list of custom post type names. Anytime a post is published with one of the listed post types, a notification will be sent to all your users. <strong class='least-strong'>The setting</strong> <em>Automatically send a push notification when I publish a post from 3rd party plugins</em> <strong class='least-strong'>must be enabled for this feature to work</strong>."</p>
+            <p><?php
+            esc_html_e( 'Enter a comma-separated list of custom post type names. Anytime a post is published with one of the listed post types, a notification will be sent to all your users.', 'onesignal-free-web-push-notifications' );
+            echo ' ';
+            printf(
+              wp_kses(
+                /* translators: %s: name of the "3rd party plugins" setting */
+                __( '<strong class="least-strong">The setting</strong> %s <strong class="least-strong">must be enabled for this feature to work</strong>.', 'onesignal-free-web-push-notifications' ),
+                array( 'strong' => array( 'class' => array() ) )
+              ),
+              '<em>' . esc_html__( 'Automatically send a push notification when I publish a post from 3rd party plugins', 'onesignal-free-web-push-notifications' ) . '</em>'
+            );
+            ?></p>
         </div>
-        <input id="custom-post-types"type="text" placeholder="forum,reply,topic  (comma separated, no spaces between commas)" name="allowed_custom_post_types" value="<?php echo esc_attr($customPostTypes); ?>">
+        <input id="custom-post-types"type="text" placeholder="<?php
+          /* translators: Placeholder text. Keep the example post type names forum, reply, and topic in English. */
+          esc_attr_e( 'forum,reply,topic  (comma separated, no spaces between commas)', 'onesignal-free-web-push-notifications' );
+          ?>" name="allowed_custom_post_types" value="<?php echo esc_attr($customPostTypes); ?>">
       </div>
 
       <!-- Auto Send For Posts Checkbox -->
@@ -251,7 +285,7 @@ function onesignal_admin_page()
           <input id="auto-send" type="checkbox" name="onesignal_auto_send"
                  <?php echo (!empty($settings['notification_on_post'])) ? 'checked' : ''; ?>>
           <span class="checkbox"></span>
-          Automatically send notifications when a post is published
+          <?php esc_html_e( 'Automatically send notifications when a post is published', 'onesignal-free-web-push-notifications' ); ?>
         </label>
       </div>
 
@@ -261,7 +295,7 @@ function onesignal_admin_page()
           <input id="auto-send-post-update" type="checkbox" name="onesignal_auto_send_post_update"
                  <?php echo (!empty($settings['notification_on_post_update'])) ? 'checked' : ''; ?>>
           <span class="checkbox"></span>
-          Automatically send notifications when a post is updated
+          <?php esc_html_e( 'Automatically send notifications when a post is updated', 'onesignal-free-web-push-notifications' ); ?>
         </label>
       </div>
 
@@ -271,7 +305,7 @@ function onesignal_admin_page()
           <input id="auto-send-pages" type="checkbox" name="onesignal_auto_send_pages"
                  <?php echo (!empty($settings['notification_on_page'])) ? 'checked' : ''; ?>>
           <span class="checkbox"></span>
-          Automatically send notifications when a page is published
+          <?php esc_html_e( 'Automatically send notifications when a page is published', 'onesignal-free-web-push-notifications' ); ?>
         </label>
       </div>
 
@@ -281,7 +315,7 @@ function onesignal_admin_page()
           <input id="auto-send-page-update" type="checkbox" name="onesignal_auto_send_page_update"
                  <?php echo (!empty($settings['notification_on_page_update'])) ? 'checked' : ''; ?>>
           <span class="checkbox"></span>
-          Automatically send notifications when a page is updated
+          <?php esc_html_e( 'Automatically send notifications when a page is updated', 'onesignal-free-web-push-notifications' ); ?>
         </label>
       </div>
 
@@ -292,9 +326,9 @@ function onesignal_admin_page()
             <?php echo (!empty($settings['notification_on_post_from_plugin'])) ? 'checked' : ''; ?>
             >
             <span class="checkbox"></span>
-            Automatically send a push notification when I publish a post from 3<sup>rd</sup> party plugins
+            <?php echo wp_kses( __( 'Automatically send a push notification when I publish a post from 3<sup>rd</sup> party plugins', 'onesignal-free-web-push-notifications' ), array( 'sup' => array() ) ); ?>
         </label>
-        <div class="help" aria-label="More information">
+        <div class="help" aria-label="<?php esc_attr_e( 'More information', 'onesignal-free-web-push-notifications' ); ?>">
           <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
             <g fill="currentColor">
               <path d="M8 0a8 8 0 108 8 8.009 8.009 0 00-8-8zm0 12.667a1 1 0 110-2 1 1 0 010 2zm1.067-4.054a.667.667 0 00-.4.612.667.667 0 01-1.334 0 2 2 0 011.2-1.834A1.333 1.333 0 106.667 6.17a.667.667 0 01-1.334 0 2.667 2.667 0 113.734 2.444z"></path>
@@ -302,7 +336,7 @@ function onesignal_admin_page()
           </svg>
         </div>
         <div class="information" style="display: none;">
-          <p>If checked, when a post is created outside of WordPress's editor, a push notification will automatically be sent. Must be the built-in WordPress post type 'post' and the post must be published.</p>
+          <p><?php esc_html_e( "If checked, when a post is created outside of WordPress's editor, a push notification will automatically be sent. Must be the built-in WordPress post type 'post' and the post must be published.", 'onesignal-free-web-push-notifications' ); ?></p>
         </div>
       </div>
 
@@ -312,9 +346,9 @@ function onesignal_admin_page()
           <input id="send-to-mobile" type="checkbox" name="onesignal_send_to_mobile"
                  <?php echo (!empty($settings['send_to_mobile_platforms'])) ? 'checked' : ''; ?>>
           <span class="checkbox"></span>
-          Send notification to Mobile app subscribers
+          <?php esc_html_e( 'Send notification to Mobile app subscribers', 'onesignal-free-web-push-notifications' ); ?>
         </label>
-        <div class="help" aria-label="More information">
+        <div class="help" aria-label="<?php esc_attr_e( 'More information', 'onesignal-free-web-push-notifications' ); ?>">
           <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
             <g fill="currentColor">
               <path d="M8 0a8 8 0 108 8 8.009 8.009 0 00-8-8zm0 12.667a1 1 0 110-2 1 1 0 010 2zm1.067-4.054a.667.667 0 00-.4.612.667.667 0 01-1.334 0 2 2 0 011.2-1.834A1.333 1.333 0 106.667 6.17a.667.667 0 01-1.334 0 2.667 2.667 0 113.734 2.444z"></path>
@@ -322,9 +356,12 @@ function onesignal_admin_page()
           </svg>
         </div>
         <div class="information" style="display: none;">
-          <p>If you also have a mobile app setup in OneSignal, that's separate to your Website, this will include subscribers from your Mobile app in notification sends.</p>
-          <p>You can choose a different URL(<a href="https://documentation.onesignal.com/docs/links#deep-linking">Deep Link</a>) for your Mobile app subscribers in the Post metabox.</p>
-          <p>If you do not include a different URL, it will direct them to your Website, rather than a specific page of your app.</p>
+          <p><?php esc_html_e( "If you also have a mobile app setup in OneSignal, that's separate to your Website, this will include subscribers from your Mobile app in notification sends.", 'onesignal-free-web-push-notifications' ); ?></p>
+          <p><?php
+            /* translators: 1: opening anchor tag to the OneSignal deep link documentation, 2: closing anchor tag */
+            echo wp_kses( sprintf( __( 'You can choose a different URL(%1$sDeep Link%2$s) for your Mobile app subscribers in the Post metabox.', 'onesignal-free-web-push-notifications' ), '<a href="https://documentation.onesignal.com/docs/links#deep-linking">', '</a>' ), array( 'a' => array( 'href' => array() ) ) );
+          ?></p>
+          <p><?php esc_html_e( 'If you do not include a different URL, it will direct them to your Website, rather than a specific page of your app.', 'onesignal-free-web-push-notifications' ); ?></p>
         </div>
       </div>
       <?php submit_button('Save Settings', 'primary', 'submit', true, array('id' => 'save-settings-button')); ?>

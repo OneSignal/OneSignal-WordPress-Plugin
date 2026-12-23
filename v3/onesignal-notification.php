@@ -126,7 +126,7 @@ function onesignal_create_notification($post, $notification_options = array())
     $args['body'] = json_encode($fields);
 
     if (defined('REST_REQUEST') && REST_REQUEST) return;
-    $response = wp_remote_post('https://onesignal.com/api/v1/notifications', $args);
+    $response = wp_remote_post('https://api.onesignal.com/notifications', $args);
     if (is_wp_error($response)) {
         error_log('API request failed: ' . $response->get_error_message());
         onesignal_store_send_notice('error', $response->get_error_message(), $post->ID);

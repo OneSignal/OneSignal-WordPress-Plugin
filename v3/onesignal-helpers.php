@@ -136,7 +136,7 @@ function onesignal_cancel_notification($notification_id) {
         ),
     );
 
-    $response = wp_remote_request("https://onesignal.com/api/v1/notifications/{$notification_id}?app_id=" . get_option('OneSignalWPSetting')['app_id'], $args);
+    $response = wp_remote_request("https://api.onesignal.com/notifications/{$notification_id}?app_id=" . get_option('OneSignalWPSetting')['app_id'], $args);
     
     if (is_wp_error($response)) {
         error_log('Failed to cancel OneSignal notification: ' . $response->get_error_message());

@@ -901,7 +901,7 @@ class OneSignal_Admin
                     $out = fopen('php://output', 'w');
                 }
 
-                $onesignal_post_url = 'https://onesignal.com/api/v1/notifications';
+                $onesignal_post_url = 'https://api.onesignal.com/notifications';
 
                 if (defined('ONESIGNAL_DEBUG') && defined('ONESIGNAL_LOCAL')) {
                     $onesignal_post_url = 'https://localhost:3001/api/v1/notifications';
